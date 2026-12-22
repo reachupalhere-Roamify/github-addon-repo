@@ -24,6 +24,9 @@ add the new skills listed in `addon.json`:
 - `payload/delta/*`: the same changes in delta form, so they can be merged into an existing install.
 - `payload/26-1/skills/rules-rule-decision-dataset/`: `SKILL.md` updated, and `schema/`, more `examples/` and
   `references/` added.
+- `payload/26-1/skills/rules-rule-admin-system-settings/SKILL.md`: the Dynamic System Setting row of its comparison
+  table now points to the new `rules-data-admin-system-settings` skill instead of saying "Do not author". In the graph,
+  this skill gained a link to that skill.
 
 ## Files added
 
