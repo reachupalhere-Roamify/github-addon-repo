@@ -19,9 +19,9 @@ The 17 authoring skills cover these rule types:
 | Integration | Connect SOAP, Connect SQL, Connect File, Service REST, Service SOAP, Service File |
 | Data mapping | Parse Delimited, Parse XML, Map Structured |
 
-The 5 data-instance skills are guidance only, because `create-rule` cannot save data instances. `rules-data-admin-db-table` covers database table mappings. The four others design and review Dynamic System Settings, authentication profiles, service packages and authentication services: they give the field values and the Dev Studio steps, a person saves the record, and they never ask for or handle secrets.
-
 Each one ships with a `create-rule` schema, a starting stub, more examples and topic references. A write always needs your explicit approval and a branch.
+
+The 5 data-instance skills are guidance only, because `create-rule` cannot save data instances. `rules-data-admin-db-table` covers database table mappings. The four others design and review Dynamic System Settings, authentication profiles, service packages and authentication services: they give the field values and the Dev Studio steps, a person saves the record, and they never ask for or handle secrets.
 
 ## Quick start
 
@@ -36,7 +36,26 @@ Each one ships with a `create-rule` schema, a starting stub, more examples and t
 
 3. **Reload.** Reconnect the plugin, or restart Claude Code. `list-skills` should now return 120 skills.
 
-The full guide is `README.md` inside the zip. It covers prerequisites, how the install works, how to check it, undo, plugin updates and troubleshooting.
+### Upgrading from the previous version (44 skills)
+
+If you installed the earlier version of this add-on, a plain `node install.js` stops: four skills it added now have links to the new skills, so they would be replaced. Download and unzip this version, then, in its folder, undo the old version and install the new one:
+
+```
+cd Pega-Infinity-26-1-Skills-AddOn
+node install.js --uninstall --dry-run
+node install.js --uninstall
+node install.js --dry-run
+node install.js
+node install.js --verify
+```
+
+- The first dry run should say `remove 44 skill folders the add-on added`.
+- `--verify` should report `1100 manifest entries, 49 add-on skills present`.
+- Then reconnect the plugin or restart Claude Code, and `list-skills` should return 120 skills.
+
+If you added skills of your own after installing the earlier version, use `node install.js --dry-run --force` and then `node install.js --force` instead, which keeps them. The guide inside the zip explains both ways under "Upgrade from the previous version".
+
+The full guide is `README.md` inside the zip. It covers prerequisites, how the install works, upgrading, how to check it, undo, plugin updates and troubleshooting.
 
 ## Status
 
