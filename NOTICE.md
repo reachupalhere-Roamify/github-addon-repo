@@ -30,6 +30,12 @@ add the new skills listed in `addon.json`:
 
 ## Files added
 
-- The 48 skill folders listed under `addedSkills` in `addon.json` are new work. They follow the format of the Pega skills
-  and are distributed under the same licence and the same Permitted Use restriction.
+- 53 of the 55 skill folders listed under `addedSkills` in `addon.json` are new work. They follow the format of the Pega
+  skills and are distributed under the same licence and the same Permitted Use restriction.
+- The other two come from Pega's later `infinity-skills-0.1.22.zip`, which isn't in 0.1.19:
+  - `methodology-data-admin-googlebigquery` is unchanged.
+  - `methodology-browser-assist` was reorganised on 22 December 2026, without changing its text. Most sections of its
+    `SKILL.md` were kept. "When something goes wrong", "Pega UI hints" and "Case type workflow: stages and steps" were
+    moved to `references/`, and the four examples to `examples/`. `SKILL.md` gained a short pointer where the first
+    section was, and a table of the new files.
 - `install.js`, `README.md`, `addon.json` and this notice are new files for installing and describing the add-on.
