@@ -27,6 +27,6 @@ add the new skills listed in `addon.json`:
 
 ## Files added
 
-- The 44 skill folders listed under `addedSkills` in `addon.json` are new work. They follow the format of the Pega skills
+- The 48 skill folders listed under `addedSkills` in `addon.json` are new work. They follow the format of the Pega skills
   and are distributed under the same licence and the same Permitted Use restriction.
 - `install.js`, `README.md`, `addon.json` and this notice are new files for installing and describing the add-on.

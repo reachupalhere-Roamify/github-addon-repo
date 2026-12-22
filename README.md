@@ -1,13 +1,13 @@
 # Pega Infinity 26-1 skills add-on
 
-This add-on gives the [Infinity Authoring](https://github.com/pegasystems/infinity-ai-plugins) Claude Code plugin 44 new Pega Infinity 26-1 skills, and an updated `rules-rule-decision-dataset` skill. It comes with an installer that checks and backs up before it changes anything.
+This add-on gives the [Infinity Authoring](https://github.com/pegasystems/infinity-ai-plugins) Claude Code plugin 48 new Pega Infinity 26-1 skills, and an updated `rules-rule-decision-dataset` skill. It comes with an installer that checks and backs up before it changes anything.
 
 | | |
 |---|---|
-| Download | [`Pega-Infinity-26-1-Skills-AddOn.zip`](Pega-Infinity-26-1-Skills-AddOn.zip) (0.9 MB) |
+| Download | [`Pega-Infinity-26-1-Skills-AddOn.zip`](Pega-Infinity-26-1-Skills-AddOn.zip) (1.0 MB) |
 | Built for | `@pega/infinity-authoring-plugin` 0.2.4, with stock skills `infinity-skills-0.1.19.zip` |
-| Adds | 17 rule-type authoring skills, 26 read-only reviewers and methods, 1 data skill |
-| Result | 116 top-level skills for 26-1 (stock has 72) |
+| Adds | 17 rule-type authoring skills, 26 read-only reviewers and methods, 5 data-instance skills |
+| Result | 120 top-level skills for 26-1 (stock has 72) |
 | Needs | Node.js 18 or later, and the plugin installed and started once |
 
 The 17 authoring skills cover these rule types:
@@ -18,6 +18,8 @@ The 17 authoring skills cover these rule types:
 | Declaratives | Declare Constraints, Declare Expressions, Declare Index, Declare Trigger, Declare OnChange |
 | Integration | Connect SOAP, Connect SQL, Connect File, Service REST, Service SOAP, Service File |
 | Data mapping | Parse Delimited, Parse XML, Map Structured |
+
+The 5 data-instance skills are guidance only, because `create-rule` cannot save data instances. `rules-data-admin-db-table` covers database table mappings. The four others design and review Dynamic System Settings, authentication profiles, service packages and authentication services: they give the field values and the Dev Studio steps, a person saves the record, and they never ask for or handle secrets.
 
 Each one ships with a `create-rule` schema, a starting stub, more examples and topic references. A write always needs your explicit approval and a branch.
 
@@ -32,7 +34,7 @@ Each one ships with a `create-rule` schema, a starting stub, more examples and t
    node install.js
    ```
 
-3. **Reload.** Reconnect the plugin, or restart Claude Code. `list-skills` should now return 116 skills.
+3. **Reload.** Reconnect the plugin, or restart Claude Code. `list-skills` should now return 120 skills.
 
 The full guide is `README.md` inside the zip. It covers prerequisites, how the install works, how to check it, undo, plugin updates and troubleshooting.
 
