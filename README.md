@@ -36,7 +36,7 @@ The 12 data-instance and packaging skills are guidance only, because `create-rul
 - Kafka instances and data sets, and email accounts and listeners;
 - Product rules, which are how data instances get into a package.
 
-The reviewers are full review skills: the seven security reviewers (access roles, role configuration, privileges, access deny, Access When, access groups, and operator access groups), and 17 more for integration, platform and legacy rules, such as authentication services, HTTP and JMS connections, file and email listeners, data flows, Constellation, legacy list and summary views, rule filters and functions, and system and cloud-migration settings. Each has the fields to read, a severity-rated checklist, an example report and test scenarios.
+The reviewers are full review skills: the seven security reviewers (access roles, role configuration, privileges, access deny, Access When, access groups, and operator access groups), and 17 more for integration, platform and legacy rules, such as authentication services, HTTP and JMS connections, file and email listeners, data flows, Constellation, legacy list and summary views, rule filters and functions, and system and cloud-migration settings. Each has the fields to read, a severity-rated checklist, an example report and test scenarios. This version corrects 14 of them after their scenarios were run on a 26-1 server and on pasted View XML.
 
 ## Quick start
 
@@ -57,10 +57,11 @@ The plugin reads skill schemas only when its server starts. If `create-rule` say
 
 ### Upgrading from an earlier version
 
-Many skills changed since the earlier versions, so a plain install over any of them stops and lists them:
+Skills changed since every earlier version, so a plain install over any of them stops and lists them:
 
 | Installed version | Skills listed |
 |---|---|
+| Fifth (59 skills) | 16 |
 | Fourth (55 skills) | 22 |
 | Third (48 skills, DSS search fix) | 46 |
 | Second (48 skills) | 46 |
@@ -79,7 +80,7 @@ node install.js
 node install.js --verify
 ```
 
-The first dry run should say `remove 55 skill folders the add-on added` from the fourth version, `remove 48` from the second or third, or `remove 44` from the first. Any skill you added yourself after the earlier install is removed with it, so copy it somewhere first.
+The first dry run should say `remove 59 skill folders the add-on added` from the fifth version, `remove 55` from the fourth, `remove 48` from the second or third, or `remove 44` from the first. Any skill you added yourself after the earlier install is removed with it, so copy it somewhere first.
 
 **Option 2: install over it with `--force`.** This keeps anything you added yourself.
 
@@ -89,23 +90,22 @@ node install.js --force
 node install.js --verify
 ```
 
-The dry run should show `Plugin skills: match the add-on base` and the plan `add 4 skill folders, replace 57` from the fourth version, `add 11 …, replace 50` from the second or third, or `add 15 …, replace 46` from the first. A `--force` install first removes what the earlier version's skills owned, so the result has the same entries and links as an exact install.
+The dry run should show `Plugin skills: match the add-on base` and the plan `add 0 skill folders, replace 61` from the fifth version, `add 4 …, replace 57` from the fourth, `add 11 …, replace 50` from the second or third, or `add 15 …, replace 46` from the first. A `--force` install first removes what the earlier version's skills owned, so the result has the same entries and links as an exact install.
 
 Either way, `--verify` should report 1,240 manifest entries, and `list-skills` should return 131 skills. The full guide is `README.md` inside the zip. It covers prerequisites, how the install works, upgrading, checks, undo, plugin updates and troubleshooting.
 
 ## Status
 
 Tested on a Pega 26-1 server, in a branch:
-- **Creates:** 19 of the 21 rule types were create-tested, all three Service types included.
+- **Creates:** all 21 rule types were create-tested, all three Service types included. For Scorecard, only a true/false predictor and the `SUM` combiner were tested.
 - **Updates:** the update examples for Map Value, XML Stream, Edit Input and Map Structured were tested. Map Structured's update saved its field map rows.
-- **Reads:** the security reviewers were run read-only.
+- **Reads:** the security reviewers were run read-only. The other reviewers' scenarios were run against live records and pasted View XML where the records exist.
 
 Not yet tested, or limited:
-- **Work Parties and Scorecard:** new in this version. Their schemas come from rules saved on a 26-1 server, but they haven't been create-tested yet.
 - **Service types:** the service package must already exist, and its access group must be able to see the rule's ruleset, or the save is refused.
 - **Connect File:** deprecated in 26-1. Its skill recommends a repository instead (`rules-data-repository`).
 - **The other 17 update examples:** checked against their schemas, but not run.
-- **The 17 newer reviewers:** built from records read on a 26-1 server; their test scenarios haven't been run against exported rule XML yet.
+- **Some reviewer scenarios:** they need records the test server doesn't have, such as a SAML service, a JMS connector or a proposition filter. Each skill's `tests/scenarios.json` lists them.
 
 ## Licence
 
