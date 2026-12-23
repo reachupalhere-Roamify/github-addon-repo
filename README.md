@@ -1,25 +1,26 @@
 # Pega Infinity 26-1 skills add-on
 
-This add-on gives the [Infinity Authoring](https://github.com/pegasystems/infinity-ai-plugins) Claude Code plugin 55 new Pega Infinity 26-1 skills. It also updates two stock skills, `rules-rule-decision-dataset` and `rules-rule-admin-system-settings`. Its installer checks your setup and takes a backup before it changes anything.
+This add-on gives the [Infinity Authoring](https://github.com/pegasystems/infinity-ai-plugins) Claude Code plugin 59 new Pega Infinity 26-1 skills. It also updates two stock skills, `rules-rule-decision-dataset` and `rules-rule-admin-system-settings`. Its installer checks your setup and takes a backup before it changes anything.
 
 | | |
 |---|---|
-| Download | [`Pega-Infinity-26-1-Skills-AddOn.zip`](Pega-Infinity-26-1-Skills-AddOn.zip) (1.2 MB) |
+| Download | [`Pega-Infinity-26-1-Skills-AddOn.zip`](Pega-Infinity-26-1-Skills-AddOn.zip) (1.3 MB) |
 | Built for | `@pega/infinity-authoring-plugin` 0.2.4, with stock skills `infinity-skills-0.1.19.zip` |
-| Adds | 19 rule-type authoring skills, 26 read-only reviewers and methods, 10 data-instance and packaging skills |
+| Adds | 21 rule-type authoring skills, 26 read-only reviewers and methods, 12 data-instance and packaging skills |
 | Replaces | 2 stock skills: `rules-rule-decision-dataset` and `rules-rule-admin-system-settings` |
-| Result | 127 top-level skills for 26-1 (stock has 72), and 1,186 manifest entries |
+| Result | 131 top-level skills for 26-1 (stock has 72), and 1,240 manifest entries |
 | Needs | Node.js 18 or later, and the plugin installed and started once |
 
-The 19 authoring skills cover these rule types:
+The 21 authoring skills cover these rule types:
 
 | Group | Rule types |
 |---|---|
-| Decisions | Map Value, Decision Tree, Decision Strategy |
+| Decisions | Map Value, Decision Tree, Decision Strategy, Scorecard |
 | Declaratives | Declare Constraints, Declare Expressions, Declare Index, Declare Trigger, Declare OnChange |
 | Integration | Connect SOAP, Connect SQL, Connect File, Service REST, Service SOAP, Service File |
 | Data mapping | Parse Delimited, Parse XML, Map Structured, XML Stream |
 | Input | Edit Input |
+| Case management | Work Parties |
 
 Each one comes with:
 - a `create-rule` schema and a starting stub;
@@ -28,13 +29,14 @@ Each one comes with:
 
 Every write needs your explicit approval and a branch.
 
-The 10 data-instance and packaging skills are guidance only, because `create-rule` can't save data instances. They give the field values and the Dev Studio steps, and a person saves the record. They never ask for or handle secrets. They cover:
+The 12 data-instance and packaging skills are guidance only, because `create-rule` can't save data instances. They give the field values and the Dev Studio steps, and a person saves the record. They never ask for or handle secrets. They cover:
 - Dynamic System Settings, authentication profiles, service packages and authentication services;
 - database tables and repositories;
 - OAuth 2.0 client registrations, keystores and access groups;
+- Kafka instances and data sets, and email accounts and listeners;
 - Product rules, which are how data instances get into a package.
 
-The seven security reviewers (access roles, role configuration, privileges, access deny, Access When, access groups, and operator access groups) are full review skills. Each has a severity-rated checklist, an example report and test scenarios.
+The reviewers are full review skills: the seven security reviewers (access roles, role configuration, privileges, access deny, Access When, access groups, and operator access groups), and 17 more for integration, platform and legacy rules, such as authentication services, HTTP and JMS connections, file and email listeners, data flows, Constellation, legacy list and summary views, rule filters and functions, and system and cloud-migration settings. Each has the fields to read, a severity-rated checklist, an example report and test scenarios.
 
 ## Quick start
 
@@ -48,10 +50,10 @@ The seven security reviewers (access roles, role configuration, privileges, acce
    node install.js --verify
    ```
 
-   `--verify` should report `1186 manifest entries, 57 add-on skills present, 341 skill files match`.
-3. **Reload.** Quit Claude Code completely and start it again, or reconnect the plugin. `list-skills` should now return 127 skills.
+   `--verify` should report `1240 manifest entries, 61 add-on skills present, 397 skill files match`.
+3. **Reload.** Quit Claude Code completely and start it again, or reconnect the plugin. `list-skills` should now return 131 skills.
 
-The plugin reads skill schemas only when its server starts. If `create-rule` says a new rule type such as `Rule-Obj-XML` isn't supported, the old server is still running; quit Claude Code completely so it restarts.
+The plugin reads skill schemas only when its server starts. If `create-rule` says a new rule type such as `Rule-Obj-WorkParties` isn't supported, the old server is still running; quit Claude Code completely so it restarts.
 
 ### Upgrading from an earlier version
 
@@ -59,9 +61,10 @@ Many skills changed since the earlier versions, so a plain install over any of t
 
 | Installed version | Skills listed |
 |---|---|
-| Third (48 skills, DSS search fix) | 30 |
-| Second (48 skills) | 31 |
-| First (44 skills) | 28 |
+| Fourth (55 skills) | 22 |
+| Third (48 skills, DSS search fix) | 46 |
+| Second (48 skills) | 46 |
+| First (44 skills) | 43 |
 
 Pick one of two ways. Run every command in the new add-on's folder.
 
@@ -76,7 +79,7 @@ node install.js
 node install.js --verify
 ```
 
-The first dry run should say `remove 48 skill folders the add-on added` (or `remove 44` from the first version). Any skill you added yourself after the earlier install is removed with it, so copy it somewhere first.
+The first dry run should say `remove 55 skill folders the add-on added` from the fourth version, `remove 48` from the second or third, or `remove 44` from the first. Any skill you added yourself after the earlier install is removed with it, so copy it somewhere first.
 
 **Option 2: install over it with `--force`.** This keeps anything you added yourself.
 
@@ -86,22 +89,23 @@ node install.js --force
 node install.js --verify
 ```
 
-The dry run should show `Plugin skills: match the add-on base` and the plan `add 7 skill folders, replace 50` (or `add 11 …, replace 46` from the first version). In this version, a `--force` install first removes what the earlier version's skills owned, so the result has the same entries and links as an exact install. In earlier versions it could leave a few old links behind.
+The dry run should show `Plugin skills: match the add-on base` and the plan `add 4 skill folders, replace 57` from the fourth version, `add 11 …, replace 50` from the second or third, or `add 15 …, replace 46` from the first. A `--force` install first removes what the earlier version's skills owned, so the result has the same entries and links as an exact install.
 
-Either way, `--verify` should report 1,186 manifest entries, and `list-skills` should return 127 skills. The full guide is `README.md` inside the zip. It covers prerequisites, how the install works, upgrading, checks, undo, plugin updates and troubleshooting.
+Either way, `--verify` should report 1,240 manifest entries, and `list-skills` should return 131 skills. The full guide is `README.md` inside the zip. It covers prerequisites, how the install works, upgrading, checks, undo, plugin updates and troubleshooting.
 
 ## Status
 
 Tested on a Pega 26-1 server, in a branch:
-- **Creates:** 16 of the 19 rule types were create-tested.
-- **Updates:** the update examples for Map Value, XML Stream and Edit Input were tested.
+- **Creates:** 19 of the 21 rule types were create-tested, all three Service types included.
+- **Updates:** the update examples for Map Value, XML Stream, Edit Input and Map Structured were tested. Map Structured's update saved its field map rows.
 - **Reads:** the security reviewers were run read-only.
 
 Not yet tested, or limited:
-- **The 3 Service types:** not create-tested yet, because they need a service package made in Dev Studio first.
-- **Map Structured:** saves without its field map, which you finish in Dev Studio.
+- **Work Parties and Scorecard:** new in this version. Their schemas come from rules saved on a 26-1 server, but they haven't been create-tested yet.
+- **Service types:** the service package must already exist, and its access group must be able to see the rule's ruleset, or the save is refused.
 - **Connect File:** deprecated in 26-1. Its skill recommends a repository instead (`rules-data-repository`).
-- **The other 16 update examples:** checked against their schemas, but not run.
+- **The other 17 update examples:** checked against their schemas, but not run.
+- **The 17 newer reviewers:** built from records read on a 26-1 server; their test scenarios haven't been run against exported rule XML yet.
 
 ## Licence
 
