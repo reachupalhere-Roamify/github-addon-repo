@@ -38,22 +38,86 @@ The 12 data-instance and packaging skills are guidance only, because `create-rul
 
 The reviewers are full review skills: the seven security reviewers (access roles, role configuration, privileges, access deny, Access When, access groups, and operator access groups), and 17 more for integration, platform and legacy rules, such as authentication services, HTTP and JMS connections, file and email listeners, data flows, Constellation, legacy list and summary views, rule filters and functions, and system and cloud-migration settings. Each has the fields to read, a severity-rated checklist, an example report and test scenarios. This version corrects 14 of them after their scenarios were run on a 26-1 server and on pasted View XML.
 
-## Quick start
+## Install on a new machine
 
-1. **Get the plugin ready.** Enable the Infinity Authoring plugin in Claude Code, connect it to your Pega server, and start it once. That first start creates the plugin's skills cache.
-2. **Install the add-on.** Download and unzip the add-on, then run:
+These steps start from a machine with nothing set up. If the plugin already works there, skip to step 4.
 
-   ```
-   cd Pega-Infinity-26-1-Skills-AddOn
-   node install.js --dry-run
-   node install.js
-   node install.js --verify
-   ```
+### 1. Check the prerequisites
 
-   `--verify` should report `1240 manifest entries, 61 add-on skills present, 397 skill files match`.
-3. **Reload.** Quit Claude Code completely and start it again, or reconnect the plugin. `list-skills` should now return 131 skills.
+- Install Claude Code.
+- Install Node.js 18 or later. Check it with `node --version`.
 
-The plugin reads skill schemas only when its server starts. If `create-rule` says a new rule type such as `Rule-Obj-WorkParties` isn't supported, the old server is still running; quit Claude Code completely so it restarts.
+### 2. Turn on the Infinity Authoring plugin
+
+Add this to your Claude Code user settings (`~/.claude/settings.json`; on Windows `%USERPROFILE%\.claude\settings.json`) or to a project's `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "Pega": { "source": { "source": "git", "url": "https://github.com/pegasystems/infinity-ai-plugins.git" } }
+  },
+  "enabledPlugins": { "infinity-authoring@Pega": true },
+  "env": { "MCP_TIMEOUT": "300000" }
+}
+```
+
+`MCP_TIMEOUT` gives the plugin's first start 5 minutes, because it unpacks about 1,000 skills and can take longer than the default timeout.
+
+### 3. Connect the plugin to your Pega server
+
+1. Open Claude Code and ask: "set up the Infinity Authoring plugin". Its `pega-setup` skill asks for:
+   - your server's base URL;
+   - the OAuth client ID, which your Pega administrator gives you;
+   - the Infinity version: `26-1`.
+2. Sign in to Pega in the browser yourself when Claude shows the authorize link. Never paste a password or token into the chat.
+3. Ask Claude to run `list-skills`. The stock 0.2.4 plugin returns **72** skills. This first start also creates the cache folder the add-on installs into.
+
+If you're moving from another machine, don't copy its `~/.infinity-rules-mcp` folder: it can hold sign-in data. Set the plugin up fresh instead.
+
+### 4. Download and unzip the add-on
+
+Windows (PowerShell):
+
+```powershell
+cd $HOME\Downloads
+Invoke-WebRequest "https://github.com/reachupalhere-Roamify/github-addon-repo/raw/main/Pega-Infinity-26-1-Skills-AddOn.zip" -OutFile Pega-Infinity-26-1-Skills-AddOn.zip
+Expand-Archive Pega-Infinity-26-1-Skills-AddOn.zip -DestinationPath .
+cd Pega-Infinity-26-1-Skills-AddOn
+```
+
+macOS or Linux:
+
+```bash
+cd ~/Downloads
+curl -L -o Pega-Infinity-26-1-Skills-AddOn.zip "https://github.com/reachupalhere-Roamify/github-addon-repo/raw/main/Pega-Infinity-26-1-Skills-AddOn.zip"
+unzip Pega-Infinity-26-1-Skills-AddOn.zip
+cd Pega-Infinity-26-1-Skills-AddOn
+```
+
+### 5. Install it
+
+```
+node install.js --dry-run
+node install.js
+node install.js --verify
+```
+
+- The dry run changes nothing. On a fresh plugin it shows `Target state: stock (unchanged)`.
+- The install takes a backup first.
+- `--verify` should end with `Verify: OK. 1240 manifest entries, 61 add-on skills present, 397 skill files match.`
+
+### 6. Restart and check
+
+1. Quit Claude Code completely and start it again. The plugin reads the new skills and schemas only when its server starts.
+2. Ask Claude to run `list-skills`. It should now return **131** skills.
+3. Ask Claude to search skills for "Map Value rule authoring". `rules-rule-obj-mapvalue` should come first.
+
+If something's off:
+- **`list-skills` still returns 72, or `create-rule` says a new rule type such as `Rule-Obj-WorkParties` isn't supported:** the old server is still running. Quit Claude Code completely and start it again.
+- **Step 3 gave a number other than 72:** your plugin isn't version 0.2.4. Read "Other plugin versions" in the `README.md` inside the zip before installing.
+- **You want to undo:** `node install.js --uninstall` puts the plugin back as it was.
+
+The `README.md` inside the zip is the full guide. It covers how the installer works, its options, checks, undo, plugin updates and troubleshooting.
 
 ### Upgrading from an earlier version
 
