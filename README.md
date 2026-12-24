@@ -1,200 +1,174 @@
 # Pega Infinity 26-1 skills add-on
 
-This add-on gives the [Infinity Authoring](https://github.com/pegasystems/infinity-ai-plugins) Claude Code plugin 59 new Pega Infinity 26-1 skills. It also updates two stock skills, `rules-rule-decision-dataset` and `rules-rule-admin-system-settings`. Its installer checks your setup and takes a backup before it changes anything.
+This add-on gives the [Infinity Authoring](https://github.com/pegasystems/infinity-ai-plugins) Claude Code plugin 57 more Pega Infinity 26-1 skills. You install it by unzipping a folder and adding one line to a settings file. **There is no installer, no script and no command to run.**
 
 | | |
 |---|---|
-| Download | [`Pega-Infinity-26-1-Skills-AddOn.zip`](Pega-Infinity-26-1-Skills-AddOn.zip) (1.3 MB) |
-| Built for | `@pega/infinity-authoring-plugin` 0.2.4, with stock skills `infinity-skills-0.1.19.zip` |
-| Adds | 21 rule-type authoring skills, 26 read-only reviewers and methods, 12 data-instance and packaging skills |
-| Replaces | 2 stock skills: `rules-rule-decision-dataset` and `rules-rule-admin-system-settings` |
-| Result | 131 top-level skills for 26-1 (stock has 72), and 1,240 manifest entries |
-| Needs | The Infinity Authoring plugin 0.2.4, set up and started once; Node.js 22.14 or newer and Java 17 or newer, as the plugin requires. No command prompt needed: see [Installing on a new machine](#installing-on-a-new-machine) |
+| Download | [`Pega-Infinity-26-1-Skills-AddOn.zip`](Pega-Infinity-26-1-Skills-AddOn.zip) (0.6 MB) |
+| Checked with | Infinity Authoring plugin **0.2.7** (recommended) and 0.2.4 |
+| Pega version | Infinity **26-1** |
+| Adds | **57 skills**: 21 rule types, 24 reviewers and methods, 12 for data instances and packaging |
+| Result | `list-skills` shows **135** skills with plugin 0.2.7 (Pega's own: 78), or 129 with 0.2.4 (Pega's own: 72) |
+| Changes to Pega's files | None |
 
-The 21 authoring skills cover these rule types:
+## How it works
 
-| Group | Rule types |
-|---|---|
-| Decisions | Map Value, Decision Tree, Decision Strategy, Scorecard |
-| Declaratives | Declare Constraints, Declare Expressions, Declare Index, Declare Trigger, Declare OnChange |
-| Integration | Connect SOAP, Connect SQL, Connect File, Service REST, Service SOAP, Service File |
-| Data mapping | Parse Delimited, Parse XML, Map Structured, XML Stream |
-| Input | Edit Input |
-| Case management | Work Parties |
+Pega's server can read extra skills folders, listed under `pega_custom_skills_paths` in its settings file, `config.json`. Your add-on folder and `config.json` are both outside the folder that plugin updates replace, so a plugin update doesn't remove the add-on.
 
-Each one comes with:
-- a `create-rule` schema and a starting stub;
-- more examples, including one `update-rule` example that shows which list merge mode to use;
-- topic references, and a troubleshooting page listing the real errors seen in testing.
+If Pega ships a skill with the same name as one in the add-on, the server uses Pega's.
 
-Every write needs your explicit approval and a branch.
+## Before you start
 
-The 12 data-instance and packaging skills are guidance only, because `create-rule` can't save data instances. They give the field values and the Dev Studio steps, and a person saves the record. They never ask for or handle secrets. They cover:
-- Dynamic System Settings, authentication profiles, service packages and authentication services;
-- database tables and repositories;
-- OAuth 2.0 client registrations, keystores and access groups;
-- Kafka instances and data sets, and email accounts and listeners;
-- Product rules, which are how data instances get into a package.
+The Infinity Authoring plugin must already work on this PC: ask Claude to run `list-skills`, and you should get a list. If the plugin isn't installed yet, see "Installing the plugin without a command prompt" below.
 
-The reviewers are full review skills: the seven security reviewers (access roles, role configuration, privileges, access deny, Access When, access groups, and operator access groups), and 17 more for integration, platform and legacy rules, such as authentication services, HTTP and JMS connections, file and email listeners, data flows, Constellation, legacy list and summary views, rule filters and functions, and system and cloud-migration settings. Each has the fields to read, a severity-rated checklist, an example report and test scenarios. This version corrects 14 of them after their scenarios were run on a 26-1 server and on pasted View XML.
+## Install
 
-## Installing on a new machine
+1. **Quit Claude Code completely.**
+2. **Download and unzip.** Open [`Pega-Infinity-26-1-Skills-AddOn.zip`](Pega-Infinity-26-1-Skills-AddOn.zip) on GitHub and choose **Download raw file**. In File Explorer, right-click `Pega-Infinity-26-1-Skills-AddOn.zip` and choose **Extract All**. Change the destination to a permanent folder in your user folder, for example:
 
-These steps follow the same order as Pega's [Infinity Authoring plugins README](https://github.com/pegasystems/infinity-ai-plugins):
-1. prerequisites;
-2. install the plugin;
-3. set it up with `pega-setup`;
-4. then add this add-on, and restart and check.
+   ```
+   C:\Users\<you>\PegaAddOn
+   ```
 
-**No command prompt needed.** Every step can be done without opening `cmd` or a terminal:
-- edit settings in Notepad;
-- download and unzip in the browser and File Explorer;
-- let Claude Code run the commands.
+   Open that folder. You should see `manifest.json` and a `skills` folder directly inside it. If you see only another folder, use that inner folder's path in step 4.
+3. **Open the settings file.** In File Explorer's address bar, type `%USERPROFILE%\.infinity-rules-mcp` and press Enter. Make a copy of `config.json`, then open `config.json` in Notepad.
+4. **Add the `pega_custom_skills_paths` line**, with your own path. Keep your existing values, and put a comma at the end of the line before it:
 
-Claude Code asks you before it runs each command; approve it in the Claude window. If you do have a terminal, the commands are shown too.
+   ```json
+   {
+     "pega_base_url": "https://your-pega-server.example.com",
+     "pega_oauth_client_id": "34233104330833666523",
+     "pega_infinity_version": "26-1",
+     "pega_custom_skills_paths": ["C:/Users/<you>/PegaAddOn"]
+   }
+   ```
 
-If the plugin already works on the machine, skip to step 4.
+   Use forward slashes (`/`), as shown. Keep the square brackets.
+5. **Save, then start Claude Code.**
 
-### 1. Prerequisites
+> **Important:** if the path is wrong, or the folder is later moved, renamed or deleted, Pega's server doesn't start at all, and its tools disappear from Claude. To fix it, correct the path or remove the line, then restart Claude Code.
 
-- **Claude Code**, the desktop app or the CLI.
-- **Node.js 22.14 or newer**, which the plugin needs to start its server.
-- **Java 17 or newer**, which runs the plugin's server.
+## Check that it worked
 
-Install them from your company's software portal if you can't install software yourself. To check them without a terminal, open Claude Code and ask: "run `node --version` and `java -version` and tell me the results".
+Ask Claude:
 
-The plugin's first start downloads its server and skills (about 40 MB) from npm and GitHub. If your network blocks either one, ask your IT team to allow them.
+1. "Run `list-skills`. How many skills are there?" Expect **135** with plugin 0.2.7, or 129 with 0.2.4.
+2. "Run `get-skill` for `rules-rule-obj-mapvalue`." Expect the full Map Value guide.
 
-### 2. Install the plugin
+## Recommended: add the skills guide for Claude
 
-**Without a terminal:**
-1. In File Explorer, go to `%USERPROFILE%\.claude` and open `settings.json` in Notepad. Create the file if it doesn't exist.
-2. Add these entries, keeping anything already there:
+Pega's `search-skills` only searches Pega's own skills. It doesn't find the add-on's, although `list-skills` and `get-skill` do. The add-on folder includes a small Claude Code plugin, `pega-skills-guide`, that tells Claude which extra skills exist. It contains only text, and runs nothing.
+
+1. In File Explorer, go to `%USERPROFILE%\.claude` and make a copy of `settings.json`. Then open `settings.json` in Notepad.
+2. Add these entries, with your own path. If `extraKnownMarketplaces` or `enabledPlugins` is already there, add only the inner line to it:
 
    ```json
    {
      "extraKnownMarketplaces": {
-       "Pega": { "source": { "source": "git", "url": "https://github.com/pegasystems/infinity-ai-plugins.git" } }
+       "pega-addon": { "source": { "source": "directory", "path": "C:/Users/<you>/PegaAddOn" } }
+     },
+     "enabledPlugins": {
+       "pega-skills-guide@pega-addon": true
+     }
+   }
+   ```
+3. Save, then restart Claude Code.
+4. To check, ask Claude: "Do you have a skill called `pega-addon-skills`?" If it doesn't, type these two lines into Claude Code's message box, one at a time, with your own path, and then restart Claude Code:
+
+   ```
+   /plugin marketplace add C:/Users/<you>/PegaAddOn
+   /plugin install pega-skills-guide@pega-addon
+   ```
+
+Without this step, name the skill yourself, for example: "use `rules-rule-obj-mapvalue`".
+
+## When Pega updates the plugin
+
+You don't need to reinstall the add-on. After an update, repeat the two checks above. The total can change, because Pega may add skills of its own.
+
+If Pega's tools are missing after an update, remove the `pega_custom_skills_paths` line and restart. If that brings them back, the new version no longer accepts the add-on, and the add-on needs a new build. Pega's README doesn't document this setting, so a future version could change it.
+
+## When the add-on itself gets a new version
+
+1. Quit Claude Code.
+2. Delete the contents of your `PegaAddOn` folder, but keep the folder.
+3. Extract the new zip into it, and start Claude Code. The settings stay the same.
+
+## Upgrading from the version that used `install.js`
+
+You don't have to uninstall it first. That version copied its skills into the plugin's cache, and those copies are used until the plugin next updates. Follow "Install" above, then update the Infinity Authoring plugin. The updated plugin starts from a clean copy of Pega's skills, and the add-on comes from your folder.
+
+Until you update the plugin, `list-skills` shows 131.
+
+## Remove
+
+Delete the `pega_custom_skills_paths` line from `config.json` (and the comma before it), and restart Claude Code. **Do this before you delete the add-on folder.** If you added the skills guide, remove its lines from `settings.json` too.
+
+## Installing the plugin without a command prompt
+
+1. **Node.js 22.14 or newer** and **Java 17 or newer** must be on the PC. Get them from your company's software portal if you can't install software yourself.
+2. Open `%USERPROFILE%\.claude\settings.json` in Notepad (create it if it doesn't exist) and add these entries, keeping anything already there:
+
+   ```json
+   {
+     "extraKnownMarketplaces": {
+       "Pega": { "source": { "source": "git", "url": "https://github.com/pegasystems/infinity-ai-plugins.git" }, "autoUpdate": true }
      },
      "enabledPlugins": { "infinity-authoring@Pega": true },
      "env": { "MCP_TIMEOUT": "300000" }
    }
    ```
 
-   `MCP_TIMEOUT` gives the plugin's first start 5 minutes, because it unpacks about 1,000 skills.
-3. Save the file, then quit Claude Code completely and start it again.
+   `autoUpdate` lets Claude Code update the plugin by itself. `MCP_TIMEOUT` gives the slow first start 5 minutes.
+3. Restart Claude Code. The first start downloads about 40 MB from npm and GitHub, so both must be allowed on your network.
+4. In File Explorer, create the folder `%USERPROFILE%\.infinity-rules-mcp` if it isn't there. Create `config.json` in it with Notepad, as in step 4 of "Install" but without the `pega_custom_skills_paths` line. Use your Pega server's root address, without `/prweb`. In Notepad's Save dialog, choose **All files**, so that the name doesn't become `config.json.txt`.
+5. Restart Claude Code, and sign in to Pega in the browser when asked.
 
-**With a terminal**, Pega's commands do the same:
+The plugin starts its own server in the background with Node.js and Java. If your company's policy blocks that as well, the plugin can't run, with or without this add-on. Ask your IT team to allow it.
 
-```
-claude plugin marketplace add https://github.com/pegasystems/infinity-ai-plugins.git
-claude plugin install infinity-authoring@Pega
-```
+## Troubleshooting
 
-Still add the `MCP_TIMEOUT` line above to `settings.json`.
-
-### 3. Set up the plugin
-
-1. Start a new Claude Code session and ask it to run **`pega-setup`**. The skill asks for:
-   - your Pega environment's base URL: the root URL only, without `/prweb` or any other path;
-   - the OAuth client ID, which your Pega administrator gives you;
-   - the Infinity version: `26-1`.
-2. Sign in to Pega in the browser yourself when Claude shows the authorize link. Never paste a password or token into the chat.
-3. Ask Claude to run `list-skills`. The stock 0.2.4 plugin returns **72** skills. This first start also creates the plugin's cache, `%USERPROFILE%\.infinity-rules-mcp`, which the add-on installs into.
-
-If you're moving from another machine, don't copy its `.infinity-rules-mcp` folder: it can hold sign-in data. Set the plugin up fresh instead.
-
-### 4. Download and unzip the add-on
-
-1. In your browser, download [`Pega-Infinity-26-1-Skills-AddOn.zip`](https://github.com/reachupalhere-Roamify/github-addon-repo/raw/main/Pega-Infinity-26-1-Skills-AddOn.zip).
-2. In File Explorer, right-click the zip, choose **Extract All**, and extract it to your Downloads folder. You get the folder `Downloads\Pega-Infinity-26-1-Skills-AddOn`.
-
-### 5. Install the add-on
-
-**Without a terminal**, ask Claude Code to run the installer for you. Paste this into Claude Code, changing the path if you extracted the zip somewhere else:
-
-> In the folder `%USERPROFILE%\Downloads\Pega-Infinity-26-1-Skills-AddOn`, run `node install.js --dry-run` and show me the plan. If it says `Target state: stock (unchanged)`, run `node install.js`, then `node install.js --verify`, and show me the results.
-
-**With a terminal**, run the same commands yourself in that folder:
-
-```
-node install.js --dry-run
-node install.js
-node install.js --verify
-```
-
-What to expect:
-- The dry run changes nothing. On a fresh plugin it shows `Target state: stock (unchanged)`.
-- The install takes a backup first.
-- `--verify` should end with `Verify: OK. 1240 manifest entries, 61 add-on skills present, 397 skill files match.`
-
-### 6. Restart and check
-
-1. Quit Claude Code completely and start it again. The plugin reads the new skills and schemas only when its server starts. (Pega's equivalent is `/reload-plugins` or a new session.)
-2. Ask Claude to run `list-skills`. It should now return **131** skills.
-3. Ask Claude to search skills for "Map Value rule authoring". `rules-rule-obj-mapvalue` should come first.
-
-If something's off:
-- **`list-skills` still returns 72, or `create-rule` says a new rule type such as `Rule-Obj-WorkParties` isn't supported:** the old server is still running. Quit Claude Code completely and start it again.
-- **Step 3 gave a number other than 72:** your plugin isn't version 0.2.4. Read "Other plugin versions" in the `README.md` inside the zip before installing.
-- **Claude can't run commands on the machine:** ask your IT team whether Claude Code is allowed to start `node`. The plugin itself starts its server through `npx`, so if the plugin works, the installer can usually run too.
-- **To undo:** ask Claude to run `node install.js --uninstall` in the add-on folder. It puts the plugin back as it was.
-
-### Updating the plugin later
-
-When Pega publishes a new plugin version, update the plugin first, then install the add-on again: an update replaces the skills cache. With a terminal, Pega's commands are:
-
-```
-claude plugin marketplace update Pega
-claude plugin update infinity-authoring@Pega
-```
-
-Then repeat steps 5 and 6. The add-on is built for plugin 0.2.4. If the new version lists a number other than 72 skills, read "Other plugin versions" in the `README.md` inside the zip first.
-
-The `README.md` inside the zip is the full guide. It covers how the installer works, its options, checks, undo, plugin updates and troubleshooting.
-
-### Upgrading from an earlier version
-
-Skills changed since every earlier version, so a plain install over any of them stops and lists them:
-
-| Installed version | Skills listed |
+| What you see | What to do |
 |---|---|
-| Fifth (59 skills) | 16 |
-| Fourth (55 skills) | 22 |
-| Third (48 skills, DSS search fix) | 46 |
-| Second (48 skills) | 46 |
-| First (44 skills) | 43 |
+| Pega's tools are gone after installing | The path in `pega_custom_skills_paths` is wrong, or `config.json` has a missing comma or bracket. Check that the folder contains `manifest.json`, or put your copy of `config.json` back. |
+| Still 78 skills (or 72) | Claude Code wasn't fully closed, or the line is missing. Quit it from the system tray too, then start it again. |
+| Claude says it can't find a Map Value, SOAP or Kafka skill | It used `search-skills`. Add the skills guide above, or name the skill. |
+| The plugin times out on first start | Set `MCP_TIMEOUT` as shown above and restart. |
 
-Pick one of two ways. Run every command in the new add-on's folder. Without a terminal, ask Claude Code to run them there one at a time and show you each result, as in step 5.
+The server's log is `%USERPROFILE%\.infinity-rules-mcp\logs\infinity-rules-mcp.log`.
 
-**Option 1 (recommended): undo the earlier version, then install.** This gives the same result as installing on stock.
+## What's in the add-on
 
-```
-cd Pega-Infinity-26-1-Skills-AddOn
-node install.js --uninstall --dry-run
-node install.js --uninstall
-node install.js --dry-run
-node install.js
-node install.js --verify
-```
+**Rule types (21).** Each has a schema for `create-rule`, a starting stub, examples and references. Every write needs your approval and a branch.
 
-The first dry run should say `remove 59 skill folders the add-on added` from the fifth version, `remove 55` from the fourth, `remove 48` from the second or third, or `remove 44` from the first. Any skill you added yourself after the earlier install is removed with it, so copy it somewhere first.
+| Group | Rule types |
+|---|---|
+| Decisions | Map Value, Decision Tree, Decision Strategy, Scorecard |
+| Declaratives | Declare Constraints, Declare Expressions, Declare Index, Declare Trigger, Declare OnChange |
+| Integration | Connect SOAP, Connect SQL, Connect File, Service REST, Service SOAP, Service File |
+| Data mapping | Parse Delimited, Parse XML, XML Stream, Map Structured |
+| Input and cases | Edit Input, Work Parties |
 
-**Option 2: install over it with `--force`.** This keeps anything you added yourself.
+- All 21 were create-tested on a Pega 26-1 server with plugin 0.2.4. With 0.2.7, the server was checked to load them, but no rules were created.
+- For the service types, the service package must already exist, and its access group must be able to see the rule's ruleset.
+- Connect File is deprecated in 26-1. The skill recommends a File system repository instead.
 
-```
-node install.js --dry-run --force
-node install.js --force
-node install.js --verify
-```
+**Reviewers and methods (24), read-only.** Access roles, groups, privileges, When and Deny rules, operators, authentication services, OAuth clients, HTTP and JMS connectors, databases, file and email listeners, data flows, Constellation, legacy list and summary views, rule filters and functions, system and cloud-migration settings, and impact analysis.
 
-The dry run should show `Plugin skills: match the add-on base` and the plan `add 0 skill folders, replace 61` from the fifth version, `add 4 …, replace 57` from the fourth, `add 11 …, replace 50` from the second or third, or `add 15 …, replace 46` from the first. A `--force` install first removes what the earlier version's skills owned, so the result has the same entries and links as an exact install.
+**Data instances and packaging (12), guidance only.** Dynamic System Settings, authentication profiles and services, service packages, database tables, repositories, OAuth 2.0 client registrations, keystores, access groups, Kafka, email accounts, and Product rules. A person saves the record. These skills never ask for or handle secrets.
 
-Either way, `--verify` should report 1,240 manifest entries, and `list-skills` should return 131 skills. The full guide is `README.md` inside the zip. It covers prerequisites, how the install works, upgrading, checks, undo, plugin updates and troubleshooting.
+### Changes from the previous version
+
+- **No installer.** `install.js` is gone.
+- **Four skills left out, because Pega now ships them:** `rules-rule-decision-dataset`, `rules-rule-admin-system-settings`, `methodology-browser-assist` and `methodology-data-admin-googlebigquery`. The Kafka and Dynamic System Settings pointers that the add-on had put in the first two are gone with them; the skills they pointed to are still here.
+- **Overlap to know about:** Pega 0.2.7 has its own new access group and authentication service skills, `methodology-data-admin-accessgroup` and `methodology-data-admin-authservice`. Where they disagree with the add-on's, follow Pega's.
+- **24-2 and 25-1:** the add-on's skills are now also listed when the server is set to these versions, but they were written and tested only for 26-1.
 
 ## Status
 
-Tested on a Pega 26-1 server, in a branch:
+**Loading the add-on:** checked with plugin 0.2.4 and 0.2.7, including a plugin update from one to the other. No rules have been created with 0.2.7 yet, and the add-on has not been tried on a PC where the command prompt is blocked.
+
+**The skills** were tested on a Pega 26-1 server with plugin 0.2.4, in a branch:
 - **Creates:** all 21 rule types were create-tested, all three Service types included. For Scorecard, only a true/false predictor and the `SUM` combiner were tested.
 - **Updates:** the update examples for Map Value, XML Stream, Edit Input and Map Structured were tested. Map Structured's update saved its field map rows.
 - **Reads:** the security reviewers were run read-only. The other reviewers' scenarios were run against live records and pasted View XML where the records exist.
@@ -207,6 +181,6 @@ Not yet tested, or limited:
 
 ## Licence
 
-This is a derivative of the Pega Infinity AI Plugins skills. It is distributed under the **Pega Infinity AI Plugins License 1.0** ([LICENSE.txt](LICENSE.txt)), which allows use **only in connection with Pegasystems Software**. [NOTICE.md](NOTICE.md) lists the Pega files that were changed.
+This add-on is based on the Pega Infinity AI Plugins skills. It is distributed under the **Pega Infinity AI Plugins License 1.0** ([LICENSE.txt](LICENSE.txt)), which allows use **only in connection with Pegasystems Software**. [NOTICE.md](NOTICE.md) says what the add-on contains.
 
 This project is not made, endorsed or supported by Pegasystems Inc.
