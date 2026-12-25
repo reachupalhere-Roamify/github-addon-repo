@@ -149,7 +149,7 @@ The server's log is `%USERPROFILE%\.infinity-rules-mcp\logs\infinity-rules-mcp.l
 | Data mapping | Parse Delimited, Parse XML, XML Stream, Map Structured |
 | Input and cases | Edit Input, Work Parties |
 
-- All 21 were create-tested on a Pega 26-1 server with plugin 0.2.4. With 0.2.7, the server was checked to load them, but no rules were created.
+- All 21 were create-tested on a Pega 26-1 server with plugin 0.2.4. With 0.2.7, the server loads all 21, and one Map Value rule was created and read back; the other 20 types have not been create-tested on it.
 - For the service types, the service package must already exist, and its access group must be able to see the rule's ruleset.
 - Connect File is deprecated in 26-1. The skill recommends a File system repository instead.
 
@@ -166,7 +166,7 @@ The server's log is `%USERPROFILE%\.infinity-rules-mcp\logs\infinity-rules-mcp.l
 
 ## Status
 
-**Loading the add-on:** checked with plugin 0.2.4 and 0.2.7, including a plugin update from one to the other. No rules have been created with 0.2.7 yet, and the add-on has not been tried on a PC where the command prompt is blocked.
+**Loading the add-on:** checked with plugin 0.2.4 and 0.2.7, including a plugin update from one to the other. With 0.2.7, one Map Value rule has been created in a branch and read back; the other 20 rule types have not been create-tested on it. The add-on has not been tried on a PC where the command prompt is blocked.
 
 **The skills** were tested on a Pega 26-1 server with plugin 0.2.4, in a branch:
 - **Creates:** all 21 rule types were create-tested, all three Service types included. For Scorecard, only a true/false predictor and the `SUM` combiner were tested.
