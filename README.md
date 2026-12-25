@@ -154,7 +154,7 @@ The server's log is `%USERPROFILE%\.infinity-rules-mcp\logs\infinity-rules-mcp.l
   - 7 were tested only as **not available**, so that they couldn't affect a live application: Declare Constraints, Declare Expressions, Declare Index, Declare OnChange, Declare Trigger, Service SOAP and Service File. All 7 read back as sent. Pega seems to check such rules less, so this is a weaker test than the one on 0.2.4.
   - Service REST reads back normally when it's saved as available. Saved as not available, it can't be read back: on the test server, Pega returned an empty page for it. The rule still exists.
   - `update-rule` was tested once on each of the 21 types, and Pega accepted every update. 20 read back as sent. On XML Stream, the root node's caption was saved, but the copy of it in `pyUserData` went back to the node's name. Strategy and Trigger only had label changes.
-  - None of these rules was run.
+  - Only the Map Value rule was run. All five of its rows, the default row included, returned the right result. None of the other 20 was run.
 - For the service types, the service package must already exist, and its access group must be able to see the rule's ruleset.
 - Connect File is deprecated in 26-1. The skill recommends a File system repository instead.
 
