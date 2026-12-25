@@ -149,7 +149,11 @@ The server's log is `%USERPROFILE%\.infinity-rules-mcp\logs\infinity-rules-mcp.l
 | Data mapping | Parse Delimited, Parse XML, XML Stream, Map Structured |
 | Input and cases | Edit Input, Work Parties |
 
-- All 21 were create-tested on a Pega 26-1 server with plugin 0.2.4. With 0.2.7, the server loads all 21, and one Map Value rule was created and read back; the other 20 types have not been create-tested on it.
+- All 21 were create-tested on a Pega 26-1 server with plugin 0.2.4. With 0.2.7, all 21 were created again in a branch, with these limits:
+  - 13 were saved as available, and all 13 read back as sent.
+  - 8 were saved as **not available**, so that they couldn't affect a live application: Declare Constraints, Declare Expressions, Declare Index, Declare OnChange, Declare Trigger, Service REST, Service SOAP and Service File. Pega seems to check such rules less, so this is a weaker test than the one on 0.2.4.
+  - Of those 8, 7 read back as sent. Service REST was saved, but its content couldn't be read back; the cause isn't known.
+  - None of these rules was run, and `update-rule` was not tested on 0.2.7.
 - For the service types, the service package must already exist, and its access group must be able to see the rule's ruleset.
 - Connect File is deprecated in 26-1. The skill recommends a File system repository instead.
 
@@ -166,7 +170,7 @@ The server's log is `%USERPROFILE%\.infinity-rules-mcp\logs\infinity-rules-mcp.l
 
 ## Status
 
-**Loading the add-on:** checked with plugin 0.2.4 and 0.2.7, including a plugin update from one to the other. With 0.2.7, one Map Value rule has been created in a branch and read back; the other 20 rule types have not been create-tested on it. The add-on has not been tried on a PC where the command prompt is blocked.
+**Loading the add-on:** checked with plugin 0.2.4 and 0.2.7, including a plugin update from one to the other. All 21 rule types were created with 0.2.7; see "What's in the add-on" for the limits of that test. The add-on has not been tried on a PC where the command prompt is blocked.
 
 **The skills** were tested on a Pega 26-1 server with plugin 0.2.4, in a branch:
 - **Creates:** all 21 rule types were create-tested, all three Service types included. For Scorecard, only a true/false predictor and the `SUM` combiner were tested.
