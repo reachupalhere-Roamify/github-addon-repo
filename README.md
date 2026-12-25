@@ -150,9 +150,9 @@ The server's log is `%USERPROFILE%\.infinity-rules-mcp\logs\infinity-rules-mcp.l
 | Input and cases | Edit Input, Work Parties |
 
 - All 21 were create-tested on a Pega 26-1 server with plugin 0.2.4. With 0.2.7, all 21 were created again in a branch, with these limits:
-  - 13 were saved as available, and all 13 read back as sent.
-  - 8 were saved as **not available**, so that they couldn't affect a live application: Declare Constraints, Declare Expressions, Declare Index, Declare OnChange, Declare Trigger, Service REST, Service SOAP and Service File. Pega seems to check such rules less, so this is a weaker test than the one on 0.2.4.
-  - Of those 8, 7 read back as sent. Service REST was saved, but its content couldn't be read back; the cause isn't known.
+  - 14 were saved as available, and all 14 read back as sent.
+  - 7 were tested only as **not available**, so that they couldn't affect a live application: Declare Constraints, Declare Expressions, Declare Index, Declare OnChange, Declare Trigger, Service SOAP and Service File. All 7 read back as sent. Pega seems to check such rules less, so this is a weaker test than the one on 0.2.4.
+  - Service REST reads back normally when it's saved as available. Saved as not available, it can't be read back: on the test server, Pega returned an empty page for it. The rule still exists.
   - None of these rules was run, and `update-rule` was not tested on 0.2.7.
 - For the service types, the service package must already exist, and its access group must be able to see the rule's ruleset.
 - Connect File is deprecated in 26-1. The skill recommends a File system repository instead.
